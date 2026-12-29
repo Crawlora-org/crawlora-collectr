@@ -1,0 +1,705 @@
+{
+  "platform": "collectr",
+  "operationCount": 11,
+  "operationIds": [
+    "collectr-filters",
+    "collectr-product",
+    "collectr-search",
+    "collectr-set-analytics",
+    "collectr-sets",
+    "collectr-showcase",
+    "collectr-showcase-banners",
+    "collectr-showcase-categories",
+    "collectr-showcases",
+    "collectr-suggest",
+    "collectr-trending"
+  ],
+  "methods": {
+    "filters": "collectr-filters",
+    "product": "collectr-product",
+    "search": "collectr-search",
+    "set_analytics": "collectr-set-analytics",
+    "sets": "collectr-sets",
+    "showcase": "collectr-showcase",
+    "showcase_banners": "collectr-showcase-banners",
+    "showcase_categories": "collectr-showcase-categories",
+    "showcases": "collectr-showcases",
+    "suggest": "collectr-suggest",
+    "trending": "collectr-trending"
+  },
+  "operations": {
+    "collectr-filters": {
+      "id": "collectr-filters",
+      "method": "GET",
+      "path": "/collectr/filters",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "kind",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "categories",
+            "filters",
+            "sorts",
+            "grades",
+            "currencies"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Which list; defaults to categories",
+          "enum": [
+            "categories",
+            "filters",
+            "sorts",
+            "grades",
+            "currencies"
+          ],
+          "in": "query",
+          "name": "kind",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "collectr-product": {
+      "id": "collectr-product",
+      "method": "GET",
+      "path": "/collectr/product",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Collectr product id from /collectr/search",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 714372
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "collectr-search": {
+      "id": "collectr-search",
+      "method": "GET",
+      "path": "/collectr/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "cards",
+            "sealed"
+          ]
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "jp",
+            "cn"
+          ]
+        },
+        {
+          "name": "set_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "min_value",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "max_value",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "price",
+            "priceChange",
+            "cardNumber",
+            "productName",
+            "dateAdded",
+            "percentChange",
+            "trendingToday"
+          ]
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "stacked",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text, up to 100 characters",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "charizard"
+        },
+        {
+          "description": "Game or category id from /collectr/filters (kind categories), for example 3 Pokemon, 1 Magic: The Gathering, 2 YuGiOh, 68 One Piece",
+          "in": "query",
+          "name": "category",
+          "type": "integer",
+          "x-example": 3
+        },
+        {
+          "description": "Cards only or sealed products only",
+          "enum": [
+            "cards",
+            "sealed"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Printing language",
+          "enum": [
+            "en",
+            "jp",
+            "cn"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "description": "Set id from /collectr/sets",
+          "in": "query",
+          "name": "set_id",
+          "type": "integer",
+          "x-example": 24837
+        },
+        {
+          "description": "Minimum market price in US dollars, inclusive",
+          "in": "query",
+          "name": "min_value",
+          "type": "number",
+          "x-example": 10
+        },
+        {
+          "description": "Maximum market price in US dollars, inclusive",
+          "in": "query",
+          "name": "max_value",
+          "type": "number",
+          "x-example": 500
+        },
+        {
+          "description": "Sort field; without it Collectr uses its relevance order",
+          "enum": [
+            "price",
+            "priceChange",
+            "cardNumber",
+            "productName",
+            "dateAdded",
+            "percentChange",
+            "trendingToday"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Sort direction, needs sort; defaults to asc",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "order",
+          "type": "string"
+        },
+        {
+          "description": "Results to skip; the page size is fixed at 30 and Collectr pages at most 510 results per query",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "One row per product with every printing in variants, instead of one row per printing",
+          "in": "query",
+          "name": "stacked",
+          "type": "boolean",
+          "x-example": false
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "collectr-set-analytics": {
+      "id": "collectr-set-analytics",
+      "method": "GET",
+      "path": "/collectr/set-analytics",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "set_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Set id from /collectr/sets",
+          "in": "query",
+          "name": "set_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 24837
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "collectr-sets": {
+      "id": "collectr-sets",
+      "method": "GET",
+      "path": "/collectr/sets",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "jp",
+            "cn",
+            "dex"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game id from /collectr/filters (kind categories), for example 3 Pokemon",
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "integer",
+          "x-example": 3
+        },
+        {
+          "description": "Set language; dex is Pokemon only. Defaults to en",
+          "enum": [
+            "en",
+            "jp",
+            "cn",
+            "dex"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "collectr-showcase": {
+      "id": "collectr-showcase",
+      "method": "GET",
+      "path": "/collectr/showcase",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "profile",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "cards",
+            "sealed"
+          ]
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "jp",
+            "cn"
+          ]
+        },
+        {
+          "name": "grading",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "graded",
+            "ungraded"
+          ]
+        },
+        {
+          "name": "watchlist",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "min_value",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "max_value",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "collection",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "stacked",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Showcase handle (with or without @) or reference id from /collectr/showcases",
+          "in": "query",
+          "name": "profile",
+          "required": true,
+          "type": "string",
+          "x-example": "aokiscardhouse"
+        },
+        {
+          "description": "Search the holdings by name",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "charizard"
+        },
+        {
+          "description": "Game ids from /collectr/showcase-categories, comma separated; holdings of any of them are kept",
+          "in": "query",
+          "name": "category",
+          "type": "string",
+          "x-example": "3,1"
+        },
+        {
+          "description": "Product type",
+          "enum": [
+            "cards",
+            "sealed"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Card language",
+          "enum": [
+            "en",
+            "jp",
+            "cn"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "description": "Graded or ungraded holdings",
+          "enum": [
+            "graded",
+            "ungraded"
+          ],
+          "in": "query",
+          "name": "grading",
+          "type": "string"
+        },
+        {
+          "description": "Only products on the showcase owner's watchlist",
+          "in": "query",
+          "name": "watchlist",
+          "type": "boolean",
+          "x-example": false
+        },
+        {
+          "description": "Lowest market price in US dollars",
+          "in": "query",
+          "name": "min_value",
+          "type": "number",
+          "x-example": 100
+        },
+        {
+          "description": "Highest market price in US dollars",
+          "in": "query",
+          "name": "max_value",
+          "type": "number",
+          "x-example": 1000
+        },
+        {
+          "description": "Collection id from the showcase's collections list",
+          "in": "query",
+          "name": "collection",
+          "type": "string",
+          "x-example": "b0a869d0-132e-4f3e-aede-cda0eab17ee3"
+        },
+        {
+          "description": "Holdings to skip; the page size is fixed at 30",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "One row per product instead of one per printing",
+          "in": "query",
+          "name": "stacked",
+          "type": "boolean",
+          "x-example": false
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "collectr-showcase-banners": {
+      "id": "collectr-showcase-banners",
+      "method": "GET",
+      "path": "/collectr/showcase-banners",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "collectr-showcase-categories": {
+      "id": "collectr-showcase-categories",
+      "method": "GET",
+      "path": "/collectr/showcase-categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "collectr-showcases": {
+      "id": "collectr-showcases",
+      "method": "GET",
+      "path": "/collectr/showcases",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Showcases to ask for, 1 to 500; default 30",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 30
+        },
+        {
+          "description": "Showcases to skip from the start of the ranking",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "collectr-suggest": {
+      "id": "collectr-suggest",
+      "method": "GET",
+      "path": "/collectr/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "set_id",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Text typed so far, up to 100 characters",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "pika"
+        },
+        {
+          "description": "Limit the suggestions to one set id from /collectr/sets",
+          "in": "query",
+          "name": "set_id",
+          "type": "integer",
+          "x-example": 24837
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "collectr-trending": {
+      "id": "collectr-trending",
+      "method": "GET",
+      "path": "/collectr/trending",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

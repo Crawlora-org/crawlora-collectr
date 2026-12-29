@@ -1,0 +1,43 @@
+{
+  "name": "crawlora/collectr",
+  "description": "PHP client for Crawlora's hosted Collectr API. Access trading card and sealed product discovery, set analytics, trending items, and public showcases.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "collectr",
+    "collectr-api",
+    "collectr-scraper",
+    "collectr-data",
+    "collectr-set-analytics",
+    "collectr-trending-items",
+    "collectr-public-showcases"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Collectr\\": "src/Crawlora/Collectr/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Collectr\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=collectr-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-collectr",
+    "docs": "https://github.com/Crawlora-org/crawlora-collectr/blob/main/php/README.md"
+  }
+}

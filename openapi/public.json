@@ -1,0 +1,2101 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.Category": {
+      "properties": {
+        "has_sets": {
+          "description": "HasSets reports whether collectr_sets lists sets for the category; for\nthe others it answers an empty list.",
+          "type": "boolean"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.CountByName": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.Currency": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rate_per_usd": {
+          "type": "number"
+        },
+        "symbol": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.FiltersResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/collectr.Category"
+          },
+          "type": "array"
+        },
+        "currencies": {
+          "items": {
+            "$ref": "#/definitions/collectr.Currency"
+          },
+          "type": "array"
+        },
+        "extra": {
+          "description": "Extra carries every upstream member the typed fields above do not, keyed\nby JSON path and exactly as Collectr sent it.",
+          "type": "object"
+        },
+        "filter_groups": {
+          "description": "FilterGroups (kind filters) is every filter group of Collectr's search\nUI exactly as sent: product type, language, category, price range,\ngraded cards, watchlist and the portfolio-only groups, each with the\nflags saying which searches (catalog, showcase, portfolio, ...) use it.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "graders": {
+          "items": {
+            "$ref": "#/definitions/collectr.Grader"
+          },
+          "type": "array"
+        },
+        "grades": {
+          "items": {
+            "$ref": "#/definitions/collectr.Grade"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "languages": {
+          "items": {
+            "$ref": "#/definitions/collectr.Option"
+          },
+          "type": "array"
+        },
+        "price_range": {
+          "$ref": "#/definitions/collectr.PriceRangeFilter"
+        },
+        "product_types": {
+          "items": {
+            "$ref": "#/definitions/collectr.Option"
+          },
+          "type": "array"
+        },
+        "sets_languages": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sort_orders": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/definitions/collectr.SortOption"
+          },
+          "type": "array"
+        },
+        "ungraded_grade_id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.Grade": {
+      "properties": {
+        "grade_name": {
+          "type": "string"
+        },
+        "grader": {
+          "type": "string"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        },
+        "ordering": {
+          "type": "integer"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.GradeVariant": {
+      "properties": {
+        "grade_id": {
+          "type": "integer"
+        },
+        "product_sub_type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.Grader": {
+      "properties": {
+        "grade_count": {
+          "type": "integer"
+        },
+        "symbol": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.Option": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.PriceBand": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "max": {
+          "type": "number"
+        },
+        "min": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.PricePoint": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "grade_id": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "product_sub_type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.PriceRangeFilter": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.Product": {
+      "properties": {
+        "added_at": {
+          "type": "string"
+        },
+        "card_number": {
+          "type": "string"
+        },
+        "cardmarket_url": {
+          "type": "string"
+        },
+        "cards_in_set": {
+          "type": "integer"
+        },
+        "category": {
+          "type": "string"
+        },
+        "category_id": {
+          "type": "integer"
+        },
+        "category_slug": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "ebay_scrape_flag": {
+          "type": "boolean"
+        },
+        "external_ids": {
+          "type": "object"
+        },
+        "graded_prices": {
+          "items": {
+            "$ref": "#/definitions/collectr.SubTypePrice"
+          },
+          "type": "array"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "is_card": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "population_history": {
+          "description": "PopulationHistory is Collectr's graded population report; it was empty for\nevery product checked, so its row shape is passed through as received.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "price": {
+          "description": "Price is the headline market price in US dollars: the highest\nsub-type price of the product, not an average.",
+          "type": "number"
+        },
+        "price_change": {
+          "type": "number"
+        },
+        "price_change_percent": {
+          "type": "number"
+        },
+        "price_history": {
+          "items": {
+            "$ref": "#/definitions/collectr.PricePoint"
+          },
+          "type": "array"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "set_id": {
+          "type": "integer"
+        },
+        "set_slug": {
+          "type": "string"
+        },
+        "show_graded_section": {
+          "description": "ShowGradedSection is Collectr's own flag for showing graded prices;\nSoldListingURL, ExternalIDs and TradeValuePercentage are returned as\nCollectr sends them and were null on every product checked.",
+          "type": "boolean"
+        },
+        "sold_listing_url": {
+          "type": "string"
+        },
+        "sub_type_images": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "sub_types": {
+          "description": "SubTypes lists the printings (Holofoil, Reverse Holofoil, Normal, ...)\nand SubTypeImages their images.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tcgplayer_url": {
+          "type": "string"
+        },
+        "trade_value_percentage": {
+          "type": "number"
+        },
+        "ungraded_prices": {
+          "items": {
+            "$ref": "#/definitions/collectr.SubTypePrice"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.ProductResponse": {
+      "properties": {
+        "extra": {
+          "description": "Extra carries every upstream member the typed fields above do not, keyed\nby JSON path and exactly as Collectr sent it (per-account placeholders such\nas watchlist, shop and insight blocks, and any field Collectr adds later).",
+          "type": "object"
+        },
+        "product": {
+          "$ref": "#/definitions/collectr.Product"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.SearchItem": {
+      "properties": {
+        "card_number": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "category_id": {
+          "type": "integer"
+        },
+        "category_slug": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "is_card": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "previous_price": {
+          "type": "number"
+        },
+        "price": {
+          "description": "Price is the latest market price in US dollars; PreviousPrice is the\nprice Collectr compares it with, and PriceChange and PriceChangePercent\nthe difference.",
+          "type": "number"
+        },
+        "price_change": {
+          "type": "number"
+        },
+        "price_change_percent": {
+          "type": "number"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "product_sub_type": {
+          "type": "string"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "set_id": {
+          "type": "integer"
+        },
+        "set_slug": {
+          "type": "string"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/definitions/collectr.GradeVariant"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.SearchResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "extra": {
+          "description": "Extra carries every upstream member the typed fields above do not, keyed\nby JSON path and exactly as Collectr sent it (per-account placeholders such\nas watchlist, shop and insight blocks, and any field Collectr adds later).",
+          "type": "object"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/collectr.SearchItem"
+          },
+          "type": "array"
+        },
+        "next_offset": {
+          "description": "NextOffset is the offset of the next page; it is absent on the last\npage, which is any page with fewer than 30 results.",
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "set": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/collectr.SearchSet"
+            }
+          ],
+          "description": "Set describes the set the search was limited to with set_id."
+        }
+      },
+      "type": "object"
+    },
+    "collectr.SearchSet": {
+      "properties": {
+        "abbreviation": {
+          "type": "string"
+        },
+        "card_count": {
+          "type": "integer"
+        },
+        "category": {
+          "type": "string"
+        },
+        "category_image_url": {
+          "type": "string"
+        },
+        "has_analytics": {
+          "type": "boolean"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "release_date": {
+          "type": "string"
+        },
+        "set_id": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.SetAnalyticsResponse": {
+      "properties": {
+        "chart_support_url": {
+          "type": "string"
+        },
+        "chart_title": {
+          "type": "string"
+        },
+        "extra": {
+          "description": "Extra carries every upstream member the typed fields above do not, keyed\nby JSON path and exactly as Collectr sent it.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "market_movers": {
+          "items": {
+            "$ref": "#/definitions/collectr.SetProductRef"
+          },
+          "type": "array"
+        },
+        "most_wishlisted": {
+          "items": {
+            "$ref": "#/definitions/collectr.SetProductRef"
+          },
+          "type": "array"
+        },
+        "page_description": {
+          "type": "string"
+        },
+        "price_distribution": {
+          "items": {
+            "$ref": "#/definitions/collectr.PriceBand"
+          },
+          "type": "array"
+        },
+        "rarities": {
+          "items": {
+            "$ref": "#/definitions/collectr.CountByName"
+          },
+          "type": "array"
+        },
+        "sales_volume": {
+          "items": {
+            "$ref": "#/definitions/collectr.WeeklyShare"
+          },
+          "type": "array"
+        },
+        "set_id": {
+          "type": "integer"
+        },
+        "value_history": {
+          "items": {
+            "$ref": "#/definitions/collectr.SetValuePoint"
+          },
+          "type": "array"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/definitions/collectr.CountByName"
+          },
+          "type": "array"
+        },
+        "volatility_description": {
+          "type": "string"
+        },
+        "volatility_score": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.SetInfo": {
+      "properties": {
+        "card_count": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "release_date": {
+          "type": "string"
+        },
+        "set_id": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.SetLanguage": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "order": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.SetProductRef": {
+      "properties": {
+        "card_number": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "category_id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "is_card": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "previous_price": {
+          "type": "number"
+        },
+        "price": {
+          "type": "number"
+        },
+        "price_change": {
+          "type": "number"
+        },
+        "price_change_percent": {
+          "type": "number"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "wishlists": {
+          "description": "Wishlists is how many Collectr users wishlisted the product; it is set\nonly on most_wishlisted.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.SetValuePoint": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.SetsResponse": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "category_id": {
+          "type": "integer"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "extra": {
+          "description": "Extra carries every upstream member the typed fields above do not, keyed\nby JSON path and exactly as Collectr sent it.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "languages": {
+          "items": {
+            "$ref": "#/definitions/collectr.SetLanguage"
+          },
+          "type": "array"
+        },
+        "sets": {
+          "items": {
+            "$ref": "#/definitions/collectr.SetInfo"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.ShowcaseBanner": {
+      "properties": {
+        "image_url": {
+          "type": "string"
+        },
+        "link_url": {
+          "description": "LinkURL is the reference id of the showcase the banner opens.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.ShowcaseBannersResponse": {
+      "properties": {
+        "banners": {
+          "items": {
+            "$ref": "#/definitions/collectr.ShowcaseBanner"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "extra": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.ShowcaseCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/collectr.ShowcaseCategory"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "extra": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.ShowcaseCategory": {
+      "properties": {
+        "category_id": {
+          "type": "integer"
+        },
+        "category_name": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.ShowcaseCollection": {
+      "properties": {
+        "default": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.ShowcaseHolding": {
+      "properties": {
+        "card_condition": {
+          "type": "string"
+        },
+        "card_number": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "category_id": {
+          "type": "integer"
+        },
+        "category_slug": {
+          "type": "string"
+        },
+        "ebay_buy_link": {
+          "type": "string"
+        },
+        "grade_company": {
+          "type": "string"
+        },
+        "grade_id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "is_card": {
+          "type": "boolean"
+        },
+        "is_owned": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "price_change": {
+          "type": "number"
+        },
+        "price_change_percent": {
+          "type": "number"
+        },
+        "price_override": {
+          "description": "PriceOverride is the owner's own price, as Collectr sends it (null when\nthe owner set none).",
+          "type": "string"
+        },
+        "price_override_currency": {
+          "type": "string"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "product_sub_type": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "set_id": {
+          "type": "integer"
+        },
+        "set_slug": {
+          "type": "string"
+        },
+        "total_products_owned_count": {
+          "description": "Watchlist is true when the showcase owner has the product on their\nwatchlist (the watchlist filter keeps exactly those). IsOwned and\nTotalProductsOwnedCount are Collectr's ownership flags, returned as sent.",
+          "type": "integer"
+        },
+        "watchlist": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.ShowcaseResponse": {
+      "properties": {
+        "badges": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "collections": {
+          "items": {
+            "$ref": "#/definitions/collectr.ShowcaseCollection"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "extra": {
+          "type": "object"
+        },
+        "handle": {
+          "type": "string"
+        },
+        "holdings": {
+          "items": {
+            "$ref": "#/definitions/collectr.ShowcaseHolding"
+          },
+          "type": "array"
+        },
+        "next_offset": {
+          "description": "NextOffset is present while a page is full (30 holdings).",
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "portfolio_value": {
+          "items": {
+            "$ref": "#/definitions/collectr.ShowcaseValuePoint"
+          },
+          "type": "array"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "profile_background": {
+          "type": "object"
+        },
+        "profile_photo_url": {
+          "type": "string"
+        },
+        "showcase_enabled": {
+          "type": "boolean"
+        },
+        "social_profile": {
+          "description": "SocialProfile, Badges and ProfileBackground are passed through exactly\nas Collectr sends them.",
+          "type": "object"
+        },
+        "total_cards": {
+          "type": "integer"
+        },
+        "total_followers": {
+          "type": "integer"
+        },
+        "total_following": {
+          "type": "integer"
+        },
+        "total_graded": {
+          "type": "integer"
+        },
+        "total_posts": {
+          "type": "integer"
+        },
+        "total_sealed": {
+          "type": "integer"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.ShowcaseSummary": {
+      "properties": {
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "handle": {
+          "type": "string"
+        },
+        "image_1_url": {
+          "type": "string"
+        },
+        "image_2_url": {
+          "type": "string"
+        },
+        "image_3_url": {
+          "type": "string"
+        },
+        "profile_photo_url": {
+          "type": "string"
+        },
+        "reference_id": {
+          "description": "ReferenceID identifies the showcase; Handle is the @name in its address.\nEither one is accepted by collectr_showcase.",
+          "type": "string"
+        },
+        "total_value": {
+          "type": "number"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.ShowcaseValuePoint": {
+      "properties": {
+        "insertion_date": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.ShowcasesResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "extra": {
+          "description": "Extra carries every upstream member the typed fields do not, keyed by\nJSON path and exactly as Collectr sent it.",
+          "type": "object"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "showcases": {
+          "items": {
+            "$ref": "#/definitions/collectr.ShowcaseSummary"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.SortOption": {
+      "properties": {
+        "ascending_label": {
+          "type": "string"
+        },
+        "descending_label": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "description": "Note is set when the sort does not apply to every search.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.SubTypePrice": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "grade_id": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "price_change": {
+          "type": "number"
+        },
+        "price_change_percent": {
+          "type": "number"
+        },
+        "product_sub_type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.SuggestResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "extra": {
+          "description": "Extra carries every upstream member the typed fields above do not, keyed\nby JSON path and exactly as Collectr sent it.",
+          "type": "object"
+        },
+        "query": {
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/definitions/collectr.Suggestion"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.Suggestion": {
+      "properties": {
+        "card_number": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "is_card": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.TrendingProduct": {
+      "properties": {
+        "hits": {
+          "description": "Hits is Collectr's own popularity counter for the product.",
+          "type": "integer"
+        },
+        "product_id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.TrendingResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "extra": {
+          "description": "Extra carries every upstream member the typed fields above do not, keyed\nby JSON path and exactly as Collectr sent it.",
+          "type": "object"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/collectr.TrendingProduct"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.WeeklyShare": {
+      "properties": {
+        "percentage_of_sales": {
+          "type": "number"
+        },
+        "week": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.filtersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/collectr.FiltersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.productResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/collectr.ProductResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/collectr.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.setAnalyticsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/collectr.SetAnalyticsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.setsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/collectr.SetsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.showcaseBannersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/collectr.ShowcaseBannersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.showcaseCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/collectr.ShowcaseCategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.showcaseResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/collectr.ShowcaseResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.showcasesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/collectr.ShowcasesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.suggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/collectr.SuggestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "collectr.trendingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/collectr.TrendingResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/collectr/filters": {
+      "get": {
+        "description": "Returns one discovery list: categories (the 37 games and categories with their ids and whether sets exist), filters (product types, languages and the price-range grammar), sorts (the seven sort ids), grades (the grading companies and every grade id used by product price series; 52 is ungraded) or currencies (display currencies with their rate per US dollar).",
+        "operationId": "collectr-filters",
+        "parameters": [
+          {
+            "description": "Which list; defaults to categories",
+            "enum": [
+              "categories",
+              "filters",
+              "sorts",
+              "grades",
+              "currencies"
+            ],
+            "in": "query",
+            "name": "kind",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/collectr.filtersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the values Collectr search parameters accept",
+        "tags": [
+          "collectr"
+        ]
+      }
+    },
+    "/collectr/product": {
+      "get": {
+        "description": "Returns one Collectr trading card or sealed product: name, game, set, card number, rarity, description, images, the headline market price in US dollars with its change, the current price of every printing (sub-type) ungraded and at every grade, and the daily price history per printing and grade for about a year. Product ids come from collectr_search. An unknown id returns 404.",
+        "operationId": "collectr-product",
+        "parameters": [
+          {
+            "description": "Collectr product id from /collectr/search",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 714372
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/collectr.productResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Collectr product with prices and price history",
+        "tags": [
+          "collectr"
+        ]
+      }
+    },
+    "/collectr/search": {
+      "get": {
+        "description": "Searches and browses Collectr's catalog of trading cards and sealed products across 37 games and categories and returns 30 results per page with each product's game, set, card number, rarity, image, available printings and grades, market price and price change. Filter by game, cards or sealed, language, set and price range, and sort by price, price change, percent change, card number, name, date added or Pokemon trending. With no parameters it returns Collectr's default listing. Follow next_offset until it is absent.",
+        "operationId": "collectr-search",
+        "parameters": [
+          {
+            "description": "Search text, up to 100 characters",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "charizard"
+          },
+          {
+            "description": "Game or category id from /collectr/filters (kind categories), for example 3 Pokemon, 1 Magic: The Gathering, 2 YuGiOh, 68 One Piece",
+            "in": "query",
+            "name": "category",
+            "type": "integer",
+            "x-example": 3
+          },
+          {
+            "description": "Cards only or sealed products only",
+            "enum": [
+              "cards",
+              "sealed"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Printing language",
+            "enum": [
+              "en",
+              "jp",
+              "cn"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "description": "Set id from /collectr/sets",
+            "in": "query",
+            "name": "set_id",
+            "type": "integer",
+            "x-example": 24837
+          },
+          {
+            "description": "Minimum market price in US dollars, inclusive",
+            "in": "query",
+            "name": "min_value",
+            "type": "number",
+            "x-example": 10
+          },
+          {
+            "description": "Maximum market price in US dollars, inclusive",
+            "in": "query",
+            "name": "max_value",
+            "type": "number",
+            "x-example": 500
+          },
+          {
+            "description": "Sort field; without it Collectr uses its relevance order",
+            "enum": [
+              "price",
+              "priceChange",
+              "cardNumber",
+              "productName",
+              "dateAdded",
+              "percentChange",
+              "trendingToday"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Sort direction, needs sort; defaults to asc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "order",
+            "type": "string"
+          },
+          {
+            "description": "Results to skip; the page size is fixed at 30 and Collectr pages at most 510 results per query",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "One row per product with every printing in variants, instead of one row per printing",
+            "in": "query",
+            "name": "stacked",
+            "type": "boolean",
+            "x-example": false
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/collectr.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the Collectr card and sealed product catalog",
+        "tags": [
+          "collectr"
+        ]
+      }
+    },
+    "/collectr/set-analytics": {
+      "get": {
+        "description": "Returns Collectr's analytics page for one set: total set value over time, rarity and variant breakdowns, price distribution, weekly share of sales, the biggest market movers, the most wishlisted products and a volatility score with its explanation. Set ids come from collectr_sets.",
+        "operationId": "collectr-set-analytics",
+        "parameters": [
+          {
+            "description": "Set id from /collectr/sets",
+            "in": "query",
+            "name": "set_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 24837
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/collectr.setAnalyticsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the analytics of a Collectr set",
+        "tags": [
+          "collectr"
+        ]
+      }
+    },
+    "/collectr/sets": {
+      "get": {
+        "description": "Returns the sets (expansions) Collectr tracks for one game in one language, newest first, with each set's id, name, card count, release date, image and slug. The set id filters collectr_search and opens collectr_set_analytics. Games whose show_sets is false in collectr_filters return an empty list.",
+        "operationId": "collectr-sets",
+        "parameters": [
+          {
+            "description": "Game id from /collectr/filters (kind categories), for example 3 Pokemon",
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "type": "integer",
+            "x-example": 3
+          },
+          {
+            "description": "Set language; dex is Pokemon only. Defaults to en",
+            "enum": [
+              "en",
+              "jp",
+              "cn",
+              "dex"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/collectr.setsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the sets of a Collectr game",
+        "tags": [
+          "collectr"
+        ]
+      }
+    },
+    "/collectr/showcase": {
+      "get": {
+        "description": "Returns one public Collectr showcase: the owner's display name, handle, verified flag, photo, social links, badges, background, follower and holding counts, the portfolio value, the collections, and a page of 30 holdings with product, set, grade, condition, quantity, market price and change, and the owner's own price override. Filter the holdings by q, category, type, language, grading, value range or watchlist, and page with offset. Handles and reference ids come from collectr_showcases. An unknown showcase returns 404.",
+        "operationId": "collectr-showcase",
+        "parameters": [
+          {
+            "description": "Showcase handle (with or without @) or reference id from /collectr/showcases",
+            "in": "query",
+            "name": "profile",
+            "required": true,
+            "type": "string",
+            "x-example": "aokiscardhouse"
+          },
+          {
+            "description": "Search the holdings by name",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "charizard"
+          },
+          {
+            "description": "Game ids from /collectr/showcase-categories, comma separated; holdings of any of them are kept",
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "3,1"
+          },
+          {
+            "description": "Product type",
+            "enum": [
+              "cards",
+              "sealed"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Card language",
+            "enum": [
+              "en",
+              "jp",
+              "cn"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "description": "Graded or ungraded holdings",
+            "enum": [
+              "graded",
+              "ungraded"
+            ],
+            "in": "query",
+            "name": "grading",
+            "type": "string"
+          },
+          {
+            "description": "Only products on the showcase owner's watchlist",
+            "in": "query",
+            "name": "watchlist",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Lowest market price in US dollars",
+            "in": "query",
+            "name": "min_value",
+            "type": "number",
+            "x-example": 100
+          },
+          {
+            "description": "Highest market price in US dollars",
+            "in": "query",
+            "name": "max_value",
+            "type": "number",
+            "x-example": 1000
+          },
+          {
+            "description": "Collection id from the showcase's collections list",
+            "in": "query",
+            "name": "collection",
+            "type": "string",
+            "x-example": "b0a869d0-132e-4f3e-aede-cda0eab17ee3"
+          },
+          {
+            "description": "Holdings to skip; the page size is fixed at 30",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "One row per product instead of one per printing",
+            "in": "query",
+            "name": "stacked",
+            "type": "boolean",
+            "x-example": false
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/collectr.showcaseResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read one public Collectr showcase and its holdings",
+        "tags": [
+          "collectr"
+        ]
+      }
+    },
+    "/collectr/showcase-banners": {
+      "get": {
+        "description": "Returns the hero banners Collectr shows at the top of its public showcase page: the banner image and the reference id of the showcase it opens, which collectr_showcase accepts.",
+        "operationId": "collectr-showcase-banners",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/collectr.showcaseBannersResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the hero banners of Collectr's showcase page",
+        "tags": [
+          "collectr"
+        ]
+      }
+    },
+    "/collectr/showcase-categories": {
+      "get": {
+        "description": "Returns the games Collectr offers as filter chips on its public showcase page, each with its category id, name and image. Ids match collectr_filters (kind categories).",
+        "operationId": "collectr-showcase-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/collectr.showcaseCategoriesResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the game chips of Collectr's showcase page",
+        "tags": [
+          "collectr"
+        ]
+      }
+    },
+    "/collectr/showcases": {
+      "get": {
+        "description": "Returns the showcases Collectr users have made public, most valuable first: reference id, handle, display name, verified flag, total value in US dollars, the games in the collection, up to three product images and the profile photo. Pass the handle or reference id to collectr_showcase to read one. Collectr leaves out about 5 percent of the rows it is asked for, and answers an empty list for an offset past 25 rows, so raise limit (up to 500) to read more of the ranking in one call.",
+        "operationId": "collectr-showcases",
+        "parameters": [
+          {
+            "description": "Showcases to ask for, 1 to 500; default 30",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 30
+          },
+          {
+            "description": "Showcases to skip from the start of the ranking",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/collectr.showcasesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Collectr's public showcases",
+        "tags": [
+          "collectr"
+        ]
+      }
+    },
+    "/collectr/suggest": {
+      "get": {
+        "description": "Returns Collectr's autocomplete suggestions for the text typed so far: matching products with name, game, set, card number, rarity and image. Use collectr_search for filtered, paged results.",
+        "operationId": "collectr-suggest",
+        "parameters": [
+          {
+            "description": "Text typed so far, up to 100 characters",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "pika"
+          },
+          {
+            "description": "Limit the suggestions to one set id from /collectr/sets",
+            "in": "query",
+            "name": "set_id",
+            "type": "integer",
+            "x-example": 24837
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/collectr.suggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Autocomplete Collectr product names",
+        "tags": [
+          "collectr"
+        ]
+      }
+    },
+    "/collectr/trending": {
+      "get": {
+        "description": "Returns the products Collectr currently lists as trending, each with its product id and Collectr's popularity counter. Look the ids up with collectr_product.",
+        "operationId": "collectr-trending",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/collectr.trendingResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the products trending on Collectr",
+        "tags": [
+          "collectr"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "collectr"
+    }
+  ]
+}
